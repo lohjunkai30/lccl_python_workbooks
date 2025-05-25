@@ -48,7 +48,6 @@ jobs:
           
           # Process each file
           for file in $files; do
-            echo "Running doctest on $file"
             if python3 -m doctest $file; then
               passed_files+=("$file")
               echo "✅ PASS: $file"
