@@ -32,7 +32,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex035.py
-          command: python3 -m doctest exercises/ex035.py
+          command: cd exercises && python3 -m doctest ex035.py
           timeout: 10
           max-score: 1
 
@@ -41,7 +41,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex036.py
-          command: python3 -m doctest exercises/ex036.py
+          command: cd exercises && python3 -m doctest ex036.py
           timeout: 10
           max-score: 1
 
@@ -50,7 +50,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex037.py
-          command: python3 -m doctest exercises/ex037.py
+          command: cd exercises && python3 -m doctest ex037.py
           timeout: 10
           max-score: 1
 
@@ -59,7 +59,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex038.py
-          command: python3 -m doctest exercises/ex038.py
+          command: cd exercises && python3 -m doctest ex038.py
           timeout: 10
           max-score: 1
 
@@ -68,7 +68,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex039.py
-          command: python3 -m doctest exercises/ex039.py
+          command: cd exercises && python3 -m doctest ex039.py
           timeout: 10
           max-score: 1
 
@@ -77,7 +77,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex040.py
-          command: python3 -m doctest exercises/ex040.py
+          command: cd exercises && python3 -m doctest ex040.py
           timeout: 10
           max-score: 1
 
@@ -86,7 +86,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex041.py
-          command: python3 -m doctest exercises/ex041.py
+          command: cd exercises && python3 -m doctest ex041.py
           timeout: 10
           max-score: 1
 
@@ -95,7 +95,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex042.py
-          command: python3 -m doctest exercises/ex042.py
+          command: cd exercises && python3 -m doctest ex042.py
           timeout: 10
           max-score: 1
 
@@ -104,7 +104,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex043.py
-          command: python3 -m doctest exercises/ex043.py
+          command: cd exercises && python3 -m doctest ex043.py
           timeout: 10
           max-score: 1
 
@@ -113,7 +113,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex044.py
-          command: python3 -m doctest exercises/ex044.py
+          command: cd exercises && python3 -m doctest ex044.py
           timeout: 10
           max-score: 1
 
@@ -122,7 +122,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex045.py
-          command: python3 -m doctest exercises/ex045.py
+          command: cd exercises && python3 -m doctest ex045.py
           timeout: 10
           max-score: 1
 
@@ -131,7 +131,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex046.py
-          command: python3 -m doctest exercises/ex046.py
+          command: cd exercises && python3 -m doctest ex046.py
           timeout: 10
           max-score: 1
 
@@ -140,7 +140,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex047.py
-          command: python3 -m doctest exercises/ex047.py
+          command: cd exercises && python3 -m doctest ex047.py
           timeout: 10
           max-score: 1
 
@@ -149,7 +149,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex048.py
-          command: python3 -m doctest exercises/ex048.py
+          command: cd exercises && python3 -m doctest ex048.py
           timeout: 10
           max-score: 1
 
@@ -158,7 +158,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex049.py
-          command: python3 -m doctest exercises/ex049.py
+          command: cd exercises && python3 -m doctest ex049.py
           timeout: 10
           max-score: 1
 
@@ -167,7 +167,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex050.py
-          command: python3 -m doctest exercises/ex050.py
+          command: cd exercises && python3 -m doctest ex050.py
           timeout: 10
           max-score: 1
 
@@ -176,7 +176,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex051.py
-          command: python3 -m doctest exercises/ex051.py
+          command: cd exercises && python3 -m doctest ex051.py
           timeout: 10
           max-score: 1
 
@@ -185,7 +185,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex052.py
-          command: python3 -m doctest exercises/ex052.py
+          command: cd exercises && python3 -m doctest ex052.py
           timeout: 10
           max-score: 1
 
@@ -194,7 +194,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex053.py
-          command: python3 -m doctest exercises/ex053.py
+          command: cd exercises && python3 -m doctest ex053.py
           timeout: 10
           max-score: 1
 
@@ -203,7 +203,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex054.py
-          command: python3 -m doctest exercises/ex054.py
+          command: cd exercises && python3 -m doctest ex054.py
           timeout: 10
           max-score: 1
 
@@ -212,7 +212,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex055.py
-          command: python3 -m doctest exercises/ex055.py
+          command: cd exercises && python3 -m doctest ex055.py
           timeout: 10
           max-score: 1
 
@@ -221,7 +221,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex056.py
-          command: python3 -m doctest exercises/ex056.py
+          command: cd exercises && python3 -m doctest ex056.py
           timeout: 10
           max-score: 1
 
@@ -230,7 +230,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex057.py
-          command: python3 -m doctest exercises/ex057.py
+          command: cd exercises && python3 -m doctest ex057.py
           timeout: 10
           max-score: 1
 
@@ -239,7 +239,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex058.py
-          command: python3 -m doctest exercises/ex058.py
+          command: cd exercises && python3 -m doctest ex058.py
           timeout: 10
           max-score: 1
 
@@ -248,7 +248,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex059.py
-          command: python3 -m doctest exercises/ex059.py
+          command: cd exercises && python3 -m doctest ex059.py
           timeout: 10
           max-score: 1
 
@@ -257,7 +257,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex060.py
-          command: python3 -m doctest exercises/ex060.py
+          command: cd exercises && python3 -m doctest ex060.py
           timeout: 10
           max-score: 1
 
@@ -266,7 +266,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex061.py
-          command: python3 -m doctest exercises/ex061.py
+          command: cd exercises && python3 -m doctest ex061.py
           timeout: 10
           max-score: 1
 
@@ -275,7 +275,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex062.py
-          command: python3 -m doctest exercises/ex062.py
+          command: cd exercises && python3 -m doctest ex062.py
           timeout: 10
           max-score: 1
 
