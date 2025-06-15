@@ -1,4 +1,4 @@
-name: GitHub Classroom Workflow
+name: GitHub Classroom Workflow (ex085-109)
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    name: Autograding
+    name: Autograding (ex085-109)
     runs-on: ubuntu-latest
     if: github.actor != 'github-classroom[bot]'
 
@@ -27,92 +27,258 @@ jobs:
         with:
           python-version: 3.12
 
-      - name: Create doctest runner script
-        run: |
-          cat > run_doctests.sh << 'EOF'
-          #!/bin/bash
-
-          cd exercises/
-
-          overall_exit_code=0
-          echo "Running doctests in $(pwd)"
-          files=$(find . -maxdepth 1 -name "ex*.py" | sort -V)
-          if [ -z "$files" ]; then
-            echo "WARNING: No Python files found matching ex*.py"
-            exit 1
-          fi
-          
-          # Arrays to track results
-          declare -a failed_files
-          declare -a passed_files
-          
-          # Process each file
-          for file in $files; do
-            if python3 -m doctest $file; then
-              passed_files+=("$file")
-              echo "✅ PASS: $file"
-            else
-              failed_files+=("$file")
-              overall_exit_code=1
-              echo "❌ FAIL: $file"
-            fi
-          done
-          
-          # Summary report
-          total_files=${#passed_files[@]}+${#failed_files[@]}
-          echo "=================================================="
-          echo "🧪 DOCTEST SUMMARY"
-          echo "=================================================="
-          echo "Total files tested: $total_files"
-          echo "Passed: ${#passed_files[@]}"
-          echo "Failed: ${#failed_files[@]}"
-          
-          
-          # List all passed files if any
-          if [ ${#passed_files[@]} -gt 0 ]; then
-            echo ""
-            echo "✅ PASSED FILES"
-            echo "------------------------------------------------"
-            for f in "${passed_files[@]}"; do
-              echo "- $f"
-            done
-          fi
-
-          # List all failed files if any
-          if [ ${#failed_files[@]} -gt 0 ]; then
-            echo ""
-            echo "❌ FAILED FILES"
-            echo "------------------------------------------------"
-            for f in "${failed_files[@]}"; do
-              echo "- $f"
-            done
-          fi
-          
-          echo ""
-          if [ $overall_exit_code -eq 0 ]; then
-            echo "🎉 All tests passed!"
-          else
-            echo "⚠️ Some tests failed. See details above."
-          fi
-          
-          exit $overall_exit_code
-          EOF
-          
-          chmod +x run_doctests.sh
-
-      - name: Python Doctests
-        id: doctest
+      - name: ex085.py
+        id: ex085
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Python Doctests
-          setup-command: ""
-          command: ./run_doctests.sh
+          test-name: ex085.py
+          command: python3 -m doctest exercises/ex085.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex086.py
+        id: ex086
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex086.py
+          command: python3 -m doctest exercises/ex086.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex087.py
+        id: ex087
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex087.py
+          command: python3 -m doctest exercises/ex087.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex088.py
+        id: ex088
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex088.py
+          command: python3 -m doctest exercises/ex088.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex089.py
+        id: ex089
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex089.py
+          command: python3 -m doctest exercises/ex089.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex090.py
+        id: ex090
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex090.py
+          command: python3 -m doctest exercises/ex090.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex091.py
+        id: ex091
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex091.py
+          command: python3 -m doctest exercises/ex091.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex092.py
+        id: ex092
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex092.py
+          command: python3 -m doctest exercises/ex092.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex093.py
+        id: ex093
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex093.py
+          command: python3 -m doctest exercises/ex093.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex094.py
+        id: ex094
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex094.py
+          command: python3 -m doctest exercises/ex094.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex095.py
+        id: ex095
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex095.py
+          command: python3 -m doctest exercises/ex095.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex096.py
+        id: ex096
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex096.py
+          command: python3 -m doctest exercises/ex096.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex097.py
+        id: ex097
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex097.py
+          command: python3 -m doctest exercises/ex097.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex098.py
+        id: ex098
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex098.py
+          command: python3 -m doctest exercises/ex098.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex099.py
+        id: ex099
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex099.py
+          command: python3 -m doctest exercises/ex099.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex100.py
+        id: ex100
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex100.py
+          command: python3 -m doctest exercises/ex100.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex101.py
+        id: ex101
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex101.py
+          command: python3 -m doctest exercises/ex101.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex102.py
+        id: ex102
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex102.py
+          command: python3 -m doctest exercises/ex102.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex103.py
+        id: ex103
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex103.py
+          command: python3 -m doctest exercises/ex103.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex104.py
+        id: ex104
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex104.py
+          command: python3 -m doctest exercises/ex104.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex105.py
+        id: ex105
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex105.py
+          command: python3 -m doctest exercises/ex105.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex106.py
+        id: ex106
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex106.py
+          command: python3 -m doctest exercises/ex106.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex107.py
+        id: ex107
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex107.py
+          command: python3 -m doctest exercises/ex107.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex108.py
+        id: ex108
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex108.py
+          command: python3 -m doctest exercises/ex108.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex109.py
+        id: ex109
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex109.py
+          command: python3 -m doctest exercises/ex109.py
           timeout: 10
           max-score: 1
 
       - name: Report Grading Results
         uses: classroom-resources/autograding-grading-reporter@v1
         env:
-          DOCTEST_RESULTS: ${{ steps.doctest.outputs.result }}
+          EX085_RESULTS: ${{ steps.ex085.outputs.result }}
+          EX086_RESULTS: ${{ steps.ex086.outputs.result }}
+          EX087_RESULTS: ${{ steps.ex087.outputs.result }}
+          EX088_RESULTS: ${{ steps.ex088.outputs.result }}
+          EX089_RESULTS: ${{ steps.ex089.outputs.result }}
+          EX090_RESULTS: ${{ steps.ex090.outputs.result }}
+          EX091_RESULTS: ${{ steps.ex091.outputs.result }}
+          EX092_RESULTS: ${{ steps.ex092.outputs.result }}
+          EX093_RESULTS: ${{ steps.ex093.outputs.result }}
+          EX094_RESULTS: ${{ steps.ex094.outputs.result }}
+          EX095_RESULTS: ${{ steps.ex095.outputs.result }}
+          EX096_RESULTS: ${{ steps.ex096.outputs.result }}
+          EX097_RESULTS: ${{ steps.ex097.outputs.result }}
+          EX098_RESULTS: ${{ steps.ex098.outputs.result }}
+          EX099_RESULTS: ${{ steps.ex099.outputs.result }}
+          EX100_RESULTS: ${{ steps.ex100.outputs.result }}
+          EX101_RESULTS: ${{ steps.ex101.outputs.result }}
+          EX102_RESULTS: ${{ steps.ex102.outputs.result }}
+          EX103_RESULTS: ${{ steps.ex103.outputs.result }}
+          EX104_RESULTS: ${{ steps.ex104.outputs.result }}
+          EX105_RESULTS: ${{ steps.ex105.outputs.result }}
+          EX106_RESULTS: ${{ steps.ex106.outputs.result }}
+          EX107_RESULTS: ${{ steps.ex107.outputs.result }}
+          EX108_RESULTS: ${{ steps.ex108.outputs.result }}
+          EX109_RESULTS: ${{ steps.ex109.outputs.result }}
         with:
-          runners: doctest
+          runners: ex085,ex086,ex087,ex088,ex089,ex090,ex091,ex092,ex093,ex094,ex095,ex096,ex097,ex098,ex099,ex100,ex101,ex102,ex103,ex104,ex105,ex106,ex107,ex108,ex109
