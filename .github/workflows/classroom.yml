@@ -32,7 +32,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex173.py
-          command: python3 -m doctest exercises/ex173.py
+          command: cd exercises && python3 -m doctest ex173.py
           timeout: 10
           max-score: 1
 
@@ -41,7 +41,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex174.py
-          command: python3 -m doctest exercises/ex174.py
+          command: cd exercises && python3 -m doctest ex174.py
           timeout: 10
           max-score: 1
 
@@ -50,7 +50,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex175.py
-          command: python3 -m doctest exercises/ex175.py
+          command: cd exercises && python3 -m doctest ex175.py
           timeout: 10
           max-score: 1
 
@@ -59,7 +59,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex176.py
-          command: python3 -m doctest exercises/ex176.py
+          command: cd exercises && python3 -m doctest ex176.py
           timeout: 10
           max-score: 1
 
@@ -68,7 +68,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex177.py
-          command: python3 -m doctest exercises/ex177.py
+          command: cd exercises && python3 -m doctest ex177.py
           timeout: 10
           max-score: 1
 
@@ -77,4 +77,98 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: ex178.py
-          command: python3 -m doctest exercises/
+          command: cd exercises && python3 -m doctest ex178.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex179.py
+        id: ex179
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex179.py
+          command: cd exercises && python3 -m doctest ex179.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex180.py
+        id: ex180
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex180.py
+          command: cd exercises && python3 -m doctest ex180.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex181.py
+        id: ex181
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex181.py
+          command: cd exercises && python3 -m doctest ex181.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex182.py
+        id: ex182
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex182.py
+          command: cd exercises && python3 -m doctest ex182.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex183.py
+        id: ex183
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex183.py
+          command: cd exercises && python3 -m doctest ex183.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex184.py
+        id: ex184
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex184.py
+          command: cd exercises && python3 -m doctest ex184.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex185.py
+        id: ex185
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex185.py
+          command: cd exercises && python3 -m doctest ex185.py
+          timeout: 10
+          max-score: 1
+
+      - name: ex186.py
+        id: ex186
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ex186.py
+          command: cd exercises && python3 -m doctest ex186.py
+          timeout: 10
+          max-score: 1
+
+      - name: Report Grading Results
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          EX173_RESULTS: ${{ steps.ex173.outputs.result }}
+          EX174_RESULTS: ${{ steps.ex174.outputs.result }}
+          EX175_RESULTS: ${{ steps.ex175.outputs.result }}
+          EX176_RESULTS: ${{ steps.ex176.outputs.result }}
+          EX177_RESULTS: ${{ steps.ex177.outputs.result }}
+          EX178_RESULTS: ${{ steps.ex178.outputs.result }}
+          EX179_RESULTS: ${{ steps.ex179.outputs.result }}
+          EX180_RESULTS: ${{ steps.ex180.outputs.result }}
+          EX181_RESULTS: ${{ steps.ex181.outputs.result }}
+          EX182_RESULTS: ${{ steps.ex182.outputs.result }}
+          EX183_RESULTS: ${{ steps.ex183.outputs.result }}
+          EX184_RESULTS: ${{ steps.ex184.outputs.result }}
+          EX185_RESULTS: ${{ steps.ex185.outputs.result }}
+          EX186_RESULTS: ${{ steps.ex186.outputs.result }}
+        with:
+          runners: ex173,ex174,ex175,ex176,ex177,ex178,ex179,ex180,ex181,ex182,ex183,ex184,ex185,ex186
