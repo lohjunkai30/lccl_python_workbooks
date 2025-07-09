@@ -1,11 +1,14 @@
+import concurrent.futures
 import contextlib
 import io
 import os
+import random
 import re
 import tempfile
 import textwrap
+import threading
+import time
 import unittest.mock as mock
-
 from contextlib import contextmanager
 from typing import Callable, Generator, List, Tuple
 
@@ -85,7 +88,7 @@ def simulate_input(
 
 
 @contextmanager
-def simulate_file(text: str = None) -> Generator[Tuple[str, str], None, None]:
+def simulate_file(text: str | None = None) -> Generator[Tuple[str, str], None, None]:
     """
     A context manager that simulates reading and writing to temporary files with provided text.
 
@@ -131,3 +134,27 @@ def simulate_file(text: str = None) -> Generator[Tuple[str, str], None, None]:
             _ = file.write(text)
 
         yield filepath_in, filepath_out
+
+
+def run_with_timeout(func, timeout, *args, **kwargs):
+    result = [None]
+    exception = [None]
+
+    def target():
+        try:
+            result[0] = func(*args, **kwargs)
+        except Exception as e:
+            exception[0] = e
+
+    thread = threading.Thread(target=target)
+    thread.daemon = True
+    thread.start()
+    thread.join(timeout)
+
+    if thread.is_alive():
+        raise TimeoutError(f"Function timed out after {timeout} seconds")
+
+    if exception[0]:
+        raise exception[0]
+
+    return result[0]
