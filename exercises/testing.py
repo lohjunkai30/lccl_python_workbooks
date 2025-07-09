@@ -137,24 +137,9 @@ def simulate_file(text: str | None = None) -> Generator[Tuple[str, str], None, N
 
 
 def run_with_timeout(func, timeout, *args, **kwargs):
-    result = [None]
-    exception = [None]
-
-    def target():
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        future = executor.submit(func, *args, **kwargs)
         try:
-            result[0] = func(*args, **kwargs)
-        except Exception as e:
-            exception[0] = e
-
-    thread = threading.Thread(target=target)
-    thread.daemon = True
-    thread.start()
-    thread.join(timeout)
-
-    if thread.is_alive():
-        raise TimeoutError(f"Function timed out after {timeout} seconds")
-
-    if exception[0]:
-        raise exception[0]
-
-    return result[0]
+            return future.result(timeout=timeout)
+        except concurrent.futures.TimeoutError:
+            raise TimeoutError(f"Function timed out after {timeout} seconds")
