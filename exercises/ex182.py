@@ -188,7 +188,7 @@ def test_is_valid(word: str):
 
 
 # part2: spelling out the word.
-def spell_with_elements(word: str, symbols: list):
+def spell_with_elements(word: str, symbols: set) -> str:
     """
     Determines if a word can be spelled using element symbols recursively.
 
