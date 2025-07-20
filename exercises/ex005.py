@@ -20,7 +20,7 @@ def main():
     ***************************************************************************
 
     >>> from testing import *
-    >>> inputs = ['0.5', '1', '1.5', '0']
+    >>> inputs = ['2', '3', '1', '1', '0', '0']
     >>> batch_size = 4
     >>> regex = REGEX_FLOAT_DOLLAR
     >>> stdout, outputs, tests = simulate_input(main, inputs, batch_size, regex)
@@ -28,7 +28,12 @@ def main():
     ***************************************************************************
 
     >>> tests[0]
-    ['$0.10', '$0.20', '$0.45']
+    ['$0.95', '$1.30']
+
+    ****
+    Your program should exit when user enter 0 for both small & large bottle.
+
+    Ask for the number of small then large bottle first
 
     """
     # TODO: Your code below
