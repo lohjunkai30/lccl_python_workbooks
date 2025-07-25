@@ -16,7 +16,7 @@ def main():
     ***************************************************************************
 
     >>> from testing import *
-    >>> inputs = ['125.50', '123.4']
+    >>> inputs = ['125.50', '123.4', '100', '100']
     >>> batch_size = 2
     >>> regex = REGEX_FLOAT_1DP
     >>> stdout, outputs, tests = simulate_input(main, inputs, batch_size, regex)
@@ -25,6 +25,9 @@ def main():
 
     >>> tests[0]
     ['15486.7']
+
+    >>> tests[1]
+    ['10000.0']
 
     """
     # TODO: Your code below
