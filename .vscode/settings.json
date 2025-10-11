@@ -1,6 +1,3 @@
 {
-    "github.copilot.enable": {
-        "*": false
-    },
-    "editor.inlineSuggest.enabled": false
+    "github.copilot.enabled": false,
 }
