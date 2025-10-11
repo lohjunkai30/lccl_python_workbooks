@@ -58,8 +58,10 @@ nato_dict = {
 
 def nato_phonetic(a):
     """
-    # TODO: Add a brief description detailing its purpose and any inputs or outputs
-    # e.g. 'Calculate and return the square of a number.'
+    Recursively converts a word to its NATO phonetic alphabet representation.
+
+    >>> nato_phonetic('')
+    ''
 
     >>> nato_phonetic('Hello')
     'Hotel Echo Lima Lima Oscar'
