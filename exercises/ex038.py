@@ -18,7 +18,7 @@ def main():
     >>> from testing import *
     >>> inputs = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']
     >>> batch_size = 1
-    >>> regex = r'\w+gon|triangle|square|unsupported'
+    >>> regex = r'\w+gon|triangle|quadrilateral|unsupported'
     >>> stdout, outputs, tests = simulate_input(main, inputs, batch_size, regex)
 
     **************************************************************************
@@ -33,7 +33,7 @@ def main():
     ['triangle']
 
     >>> tests[3]
-    ['square']
+    ['quadrilateral']
 
     >>> tests[4]
     ['pentagon']
