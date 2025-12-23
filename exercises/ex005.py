@@ -20,7 +20,7 @@ def main():
     ***************************************************************************
 
     >>> from testing import *
-    >>> inputs = ['5', '3', '0', '0']
+    >>> inputs = ['5', '3']
     >>> batch_size = 2
     >>> regex = REGEX_FLOAT_DOLLAR
     >>> stdout, outputs, tests = simulate_input(main, inputs, batch_size, regex)
