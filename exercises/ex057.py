@@ -36,8 +36,27 @@ def main():
     ['$0.44', '$1.05', '$15.00', '$2.50', '$21.99', '$3.00']
 
     """
-    # TODO: Your code below
-    ...
+    # TODO: Your code below:
+    minutes = int(input("Enter the number of minute(s) used: "))
+    texts = int(input("Enter the number of text(s) sent: "))
+    base = 15.00
+    extra_minutes = max(0, minutes - 50) * 0.25
+    extra_texts = max(0, texts - 50) * 0.15
+    fee_911 = 0.44
+    # printing subtotal w/extramins extra text and fee of 911
+    subtotal = base + extra_minutes + extra_texts + fee_911
+    tax = subtotal * 0.05
+    total = subtotal + tax
+    print(f"${base:.2f}")
+    # displaying costs of extras
+    if extra_minutes > 0:
+        print(f"${extra_minutes:.2f}")
+    if extra_texts > 0:
+        print(f"${extra_texts:.2f}")
+    # printing stuff
+    print(f"${fee_911:.2f}")
+    print(f"${tax:.2f}")
+    print(f"${total:.2f}")
 
 
 if __name__ == "__main__":
