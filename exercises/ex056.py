@@ -56,24 +56,7 @@ def main():
 
     """
     # TODO: Your code below
-    frequency = float(input("Insert the frequency: "))
-    if frequency < 3e9:
-        name = "Radio Waves"
-    elif frequency < 3e12:
-        name = "Microwaves"
-    elif frequency < 4.3e14:
-        name = "Infrared Light"
-    elif frequency < 7.5e14:
-        name = "Visible Light"
-    elif frequency < 3e17:
-        name = "Ultraviolet Light"
-    elif frequency < 3e19:
-        name = "X-Rays"
-    else:
-        name = "Gamma Rays"
-
-    # display result (may be wrong btw)
-    print(f"The radiation with a frequency of {frequency:.2e} Hz is {name}.")
+    ...
 
 
 if __name__ == "__main__":
