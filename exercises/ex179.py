@@ -10,7 +10,7 @@ be the number for which the square root is being computed. The second parameter,
 guess, will be the current guess for the square root. The guess parameter should have
 a default value of 1.0. Do not provide a default value for the first parameter.
 Your square root function will be recursive. The base case occurs when guess^2 is
-within 10−12 of n. In this case your function should return guess because it is close
+within 10^−12 of n. In this case your function should return guess because it is close
 enough to the square root of n. Otherwise your function should return the result of
 calling itself recursively with n as the first parameter and (guess + n/guess) / 2 as the second
 parameter.
