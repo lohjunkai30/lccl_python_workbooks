@@ -50,7 +50,23 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    freq = float(input("Please input your freq: "))
+    if 260.63 <= freq <= 262.63:
+        print(f"The note of {freq} is C4")
+    elif 292.66 <= freq <= 294.66:
+        print(f"The note of {freq} is D4")
+    elif 328.63 <= freq <= 330.63:
+        print(f"The note of {freq} is E4")
+    elif 348.23 <= freq <= 350.23:
+        print(f"The note of {freq} is F4")
+    elif 391.00 <= freq <= 393.00:
+        print(f"The note of {freq} is G4")
+    elif 439.00 <= freq <= 441.00:
+        print(f"The note of {freq} is A4")
+    elif 492.88 <= freq <= 494.88:
+        print(f"The note of {freq} is B4")
+    else: 
+       print(f"The frequency {freq} is unknown")
 
 
 if __name__ == "__main__":

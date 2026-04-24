@@ -43,7 +43,17 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    year = int(input("Please input a year: "))
+    if year % 400 == 0:
+        print(f"The year {year} is a leap year")
+    else:
+        if year % 100 == 0:
+            print(f"The year {year} is NOT a leap year")
+        else:
+            if year % 4 == 0:
+                print(f"The year {year} is a leap year")
+            else:
+                print(f"The year {year} is NOT a leap year")
 
 
 if __name__ == "__main__":

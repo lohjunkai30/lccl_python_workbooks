@@ -69,7 +69,23 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    denom = int(input("Please enter the denomination of the banknote: "))
+    if denom == 1:
+        print("George Washington")
+    elif denom == 2:
+        print("Thomas Jefferson")
+    elif denom == 5:
+        print("Abraham Lincoln")
+    elif denom == 10:
+        print("Alexander Hamilton")
+    elif denom == 20:
+        print("Andrew Jackson")
+    elif denom == 50:
+        print("Ulysses S. Grant")
+    elif denom == 100:
+        print("Benjamin Franklin")
+    else:  # error handling is necessary
+        print("Such denomination is unsupported")
 
 
 if __name__ == "__main__":

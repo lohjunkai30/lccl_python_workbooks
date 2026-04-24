@@ -41,7 +41,38 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    def leapyear(year):
+        year = float(year)
+        if year%400 == 0:
+            return True
+        else:
+            if year%100 == 0:
+                return False
+            else:
+                if year%4 == 0:
+                    return True
+                else:
+                    return False
+
+    year = int(input("Year: "))
+    month = int(input("Month: "))
+    day = int(input("Day: "))
+    leap_year = leapyear(year)
+    # 1,3,5,7,9,10,12 months are 31 days. 4,6,8,10 months are 30 days. 2 months are 28 days.
+    # leap year only matters if it is february
+    # increment the month only matters if it is the end of the month
+    if (month in [1, 3, 5, 7, 9, 10, 12] and day == 31) or (
+        month in [4, 6, 8, 11] and day == 30) or (month==2 and leap_year and day ==29) or (month==2 and not leap_year and day ==28):
+        day = 1
+        if month == 12:
+            year +=1
+            month = 1
+        else:
+            month +=1
+    else:
+        day+=1
+    print(f"The date is {year}-{month:02d}-{day:02d}")
+
 
 
 if __name__ == "__main__":

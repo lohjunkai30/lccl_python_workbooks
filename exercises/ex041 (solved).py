@@ -35,7 +35,16 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    list_lengths = [float(input()) for i in range(3)]
+    a,b,c = list_lengths
+    if a == b and b == c:
+        print("It is an equilateral triangle!")
+    elif (
+        a == b or b == c or a == c
+    ):  # no need to worry about misflagging equilateral as it was a condition above
+        print("It is an isosceles triangle!")
+    else:
+        print("It is a scalene triangle")
 
 
 if __name__ == "__main__":

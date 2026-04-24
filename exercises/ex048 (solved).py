@@ -133,7 +133,32 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    month = str(input("Enter your month of birth: "))
+    day = int(input("Enter your day of birth: "))
+    if (month == "december" and day >= 22) or (month == "january" and day <= 19):
+        print("Your zodiac sign is Capricorn")
+    elif (month == "january" and day >= 20) or (month == "february" and day <= 18):
+        print("Your zodiac sign is Aquarius")
+    elif (month == "february" and day >= 19) or (month == "march" and day <= 20):
+        print("Your zodiac sign is Pisces")
+    elif (month == "march" and day >= 21) or (month == "april" and day <= 19):
+        print("Your zodiac sign is Aries")
+    elif (month == "april" and day >= 20) or (month == "may" and day <= 20):
+        print("Your zodiac sign is Taurus")
+    elif (month == "may" and day >= 21) or (month == "june" and day <= 20):
+        print("Your zodiac sign is Gemini")
+    elif (month == "june" and day >= 21) or (month == "july" and day <= 22):
+        print("Your zodiac sign is Cancer")
+    elif (month == "july" and day >= 23) or (month == "august" and day <= 22):
+        print("Your zodiac sign is Leo")
+    elif (month == "august" and day >= 23) or (month == "september" and day <= 22):
+        print("Your zodiac sign is Virgo")
+    elif (month == "september" and day >= 23) or (month == "october" and day <= 22):
+        print("Your zodiac sign is Libra")
+    elif (month == "october" and day >= 23) or (month == "november" and day <= 21):
+        print("Your zodiac sign is Scorpio")
+    elif (month == "november" and day >= 22) or (month == "december" and day <= 21):
+        print("Your zodiac sign is Sagittarius")
 
 
 if __name__ == "__main__":

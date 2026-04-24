@@ -86,7 +86,36 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    note = str(input("Please input a note: "))
+    char, num = note[0], note[1:]
+    if char not in "ABCDEFG":
+        print("Invalid")
+    try:
+        num = float(num)
+    except:
+        print("Invalid")
+        return
+    if char == "C":
+        freq = 261.63 / (2 ** (4 - num))
+        print(f"The frequency of {note} is {freq}")
+    elif char == "D":
+        freq = 293.66 / (2 ** (4 - num))
+        print(f"The frequency of {note} is {freq}")
+    elif char == "E":
+        freq = 329.63 / (2 ** (4 - num))
+        print(f"The frequency of {note} is {freq}")
+    elif char == "F":
+        freq = 349.23 / (2 ** (4 - num))
+        print(f"The frequency of {note} is {freq}")
+    elif char == "G":
+        freq = 392.00 / (2 ** (4 - num))
+        print(f"The frequency of {note} is {freq}")
+    elif char == "A":
+        freq = 440.00 / (2 ** (4 - num))
+        print(f"The frequency of {note} is {freq}")
+    elif char == "B":
+        freq = 493.88 / (2 ** (4 - num))
+        print(f"The frequency of {note} is {freq}")
 
 
 if __name__ == "__main__":

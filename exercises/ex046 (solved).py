@@ -59,7 +59,19 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    square = str(input("Please input your chess square: "))
+    char, num = square[0].lower(), square[1]
+    num = int(num)
+    if char in "aceg":
+        if num % 2 != 0:
+            print("The square is black!")
+        else:
+            print("The square is white!")
+    else:
+        if num % 2 != 0:
+            print("The square is white!")
+        else:
+            print("The square is black!")
 
 
 if __name__ == "__main__":

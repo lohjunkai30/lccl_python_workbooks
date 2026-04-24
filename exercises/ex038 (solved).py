@@ -58,7 +58,25 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    num_sides = int(input("Input the shape's number of sides: "))
+    if num_sides == 3:
+        print("The shape is a triangle")
+    elif num_sides == 4:
+        print("The shape is a quadrilateral")
+    elif num_sides == 5:
+        print("The shape is a pentagon")
+    elif num_sides == 6:
+        print("The shape is a hexagon")
+    elif num_sides == 7:
+        print("The shape is a heptagon")
+    elif num_sides == 8:
+        print("The shape is an octagon")
+    elif num_sides == 9:
+        print("The shape is a nonagon")
+    elif num_sides == 10:
+        print("The shape is a decagon")
+    else:
+        print("unsupported")
 
 
 if __name__ == "__main__":

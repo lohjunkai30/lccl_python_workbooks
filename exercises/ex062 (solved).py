@@ -67,7 +67,34 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    import random
+    # list_of_num = ["00", 0] + list(range(1, 37))
+    red = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
+    # num = random.choice(list_of_num)
+    num = random.randint(-1, 36)
+    # 1st bet
+    if num == -1 :
+        print(f"Pay 00")
+        return
+    elif num == 0:
+        print(f"Pay 0")
+        return
+    print(f"Pay {num}")
+    # 2nd bet
+    if num in red:
+        print(f"Pay Red")
+    else:
+        print(f"Pay Black")
+    # 3rd bet
+    if num % 2 == 0:
+        print(f"Pay Even")
+    else:
+        print(f"Pay Odd")
+    # 4th bet
+    if num <= 18:
+        print(f"Pay 1 to 18")
+    else:
+        print(f"Pay 19 to 36")
 
 
 if __name__ == "__main__":

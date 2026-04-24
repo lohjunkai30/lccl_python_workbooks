@@ -56,7 +56,21 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    freq = float(input("Please input your frequency: "))
+    if freq < 3 * (10 ** (9)):
+        print("Radiation is Radiowaves")
+    elif 3 * (10 ** (9)) <= freq < 3 * (10 ** (12)):
+        print("Radiation is Microwaves")
+    elif 3 * (10 ** (12)) <= freq < 4.3 * (10 ** (14)):
+        print("Radiation is Infrared")
+    elif 4.3 * (10 ** (14)) <= freq < 7.5 * (10 ** (14)):
+        print("Radiation is Visible Light")
+    elif 7.5 * (10 ** (14)) <= freq < 3 * (10 ** (17)):
+        print("Radiation is Ultraviolet Light")
+    elif 3 * (10 ** (17)) <= freq < 3 * (10 ** (19)):
+        print("Radiation is X-rays")
+    elif freq >= 3 * (10 ** (19)):
+        print("Radiation is Gamma Ray")
 
 
 if __name__ == "__main__":

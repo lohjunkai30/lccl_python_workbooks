@@ -111,7 +111,19 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    vowels = "aeiou"
+    consonants = "bcdfghjklmnpqrstvwxyz"
+    letter = str(input("Please input a letter: "))
+    mod_letter = letter.lower()  # string functions
+    if len(mod_letter) != 1:
+        print("Invalid") 
+    elif mod_letter in vowels:
+        print("Vowel")
+    elif mod_letter == "y":
+        print("Sometimes a vowel!")
+    elif mod_letter in "bcdfghjklmnpqrstvwxz":
+        print("Consonant!")
+    
 
 
 if __name__ == "__main__":
