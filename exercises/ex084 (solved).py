@@ -59,7 +59,25 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    choice = ['H', 'T']
+    total_sum = 0
+    for i in range(10):
+        last_flipped = 0
+        count = 0
+        num = 0
+        while count < 3:
+            result = random.choices(choice, weights = [0.5,0.5])
+            print(  result[0], end = " ")
+            if result == last_flipped:
+                count +=1
+            else:
+                count = 0
+            last_flipped = result
+            num +=1
+        total_sum += num
+        print(f"({num} flips)", end = " ")
+        print()
+    print(f"On average, {total_sum/10} flips were needed")
 
 
 if __name__ == "__main__":

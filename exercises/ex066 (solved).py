@@ -71,7 +71,23 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    total_sum = 0
+    while True:
+        price = input("Please enter the prices of your items in dollars: ")
+        if price == "":
+            print(f"The totlal price you would have to pay with card is ${total_sum/100:.2f}")
+            if total_sum % 5 <= 2.5:
+                total_sum -= total_sum % 5
+            else:
+                total_sum += 5 - (total_sum % 5)
+            print(
+                f"The total price you would have to pay with cash is ${total_sum/100:.2f}!"
+            )
+            break
+        else:
+            penny_price = float(price) * 100
+            total_sum += penny_price
+            
 
 
 if __name__ == "__main__":

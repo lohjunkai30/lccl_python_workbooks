@@ -41,7 +41,16 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    sentence = list(input().replace(" ", ""))
+    raw_letters = [char.lower() for char in sentence if char.isalpha()]
+    mod_sentence = "".join(raw_letters)
+    rev_sentence = "".join(raw_letters[::-1])
+    for i,j in zip(mod_sentence, rev_sentence):
+        if i != j:
+            print("is not a palindrome")
+            return
+    print("is a palindrome")
+    
 
 
 if __name__ == "__main__":

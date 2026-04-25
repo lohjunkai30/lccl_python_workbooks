@@ -30,7 +30,29 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    import math
+    perimeter = 0
+    x_coord = int(input("Enter the first x-coordinate: "))
+    y_coord = int(input("Enter the first y-coordinate: "))
+    first_pair = [x_coord, y_coord]
+    next_coord = [x_coord, y_coord]
+    while True:
+        try:
+            x_coord = int(input("Enter the next x-coordinate (blank to quit): "))
+        except ValueError as e:
+            perimeter += abs(
+                math.sqrt(
+                    (next_coord[1] - first_pair[1]) ** 2
+                    + (next_coord[0] - first_pair[0]) ** 2
+                )
+            )
+            print(f"Your total perimeter is {perimeter} !")
+            break
+        y_coord = int(input("Enter the next y-coordinate: "))
+        perimeter += abs(
+            math.sqrt((y_coord - next_coord[1]) ** 2 + (x_coord - next_coord[0]) ** 2)
+        )
+        next_coord = [x_coord, y_coord]
 
 
 if __name__ == "__main__":

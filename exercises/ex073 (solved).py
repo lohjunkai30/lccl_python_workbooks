@@ -50,7 +50,33 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    original_string = str(input())
+    result_string = ""
+    key = int(input())
+    encrypt = True if key >=0 else False
+    shift = abs(key) % 26
+    alphastring_lower = "abcdefghijklmnopqrstuvwxyz"
+    if encrypt:
+        for char in original_string:
+            if char.isalpha():
+                lower = char.islower()
+                destination_char = (alphastring_lower.index(char.lower())+shift)%26
+                result_string += alphastring_lower[destination_char] if lower else alphastring_lower[destination_char].upper()
+            else:
+                result_string += char
+    else:
+        for char in original_string:
+            if char.isalpha():
+                lower = char.islower()
+                destination_char = (alphastring_lower.index(char.lower())-shift) % 26
+                result_string += (
+                    alphastring_lower[destination_char]
+                    if lower
+                    else alphastring_lower[destination_char].upper()
+                )
+            else:
+                result_string += char
+    print(result_string)
 
 
 if __name__ == "__main__":

@@ -39,7 +39,18 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    # initialise row labels
+    list_num = range(1,11)
+    print("    ", end="")
+    for num in list_num:
+        print(f"{num:4d}", end="")
+    print()
+    # print each row
+    for row in list_num:
+        print(f"{row:4d}", end="")
+        for col in list_num:
+            print(f"{row*col:4d}", end = "")
+        print()
 
 
 if __name__ == "__main__":

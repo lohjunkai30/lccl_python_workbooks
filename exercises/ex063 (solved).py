@@ -32,7 +32,24 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    not_zero = True
+    total_sum = 0
+    count = 0
+    while not_zero:
+        num = int(
+            input(
+                "Please input a number. Input 0 if you want to indicate end of values provided: "
+            )
+        )
+        if num == 0 and count == 0:
+            print("Error! Do not input 0 as your first number!")
+            return
+        elif num == 0 and count != 0:
+            print(f"Your average is {total_sum/count}")
+            not_zero = False
+        else:
+            total_sum += num
+            count += 1
 
 
 if __name__ == "__main__":

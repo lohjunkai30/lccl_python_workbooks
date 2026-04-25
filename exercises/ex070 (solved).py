@@ -50,7 +50,21 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    for i in range(5):
+        bit = str(input())
+        if len(bit) != 8:
+            if len(bit) == 0:
+                return
+            else:
+                print("invalid")
+        elif any(char.isalpha() for char in bit):
+            print("invalid")
+        else:
+            num_1 = bit.count("1")
+            if num_1%2 == 0:
+                print('0')
+            else:
+                print('1')
 
 
 if __name__ == "__main__":
