@@ -19,6 +19,17 @@ a Roman numeral from the user and displays its value. You can assume that the va
 entered by the user is valid. Your program does not need to do any error checking.
 """
 
+romans = {
+    'I': 1,
+    'V': 5,
+    'X': 10,
+    'L': 50,
+    'C': 100,
+    'D': 500,
+    'M': 1000
+
+
+}
 
 def roman_to_int(a):
     """
@@ -36,7 +47,14 @@ def roman_to_int(a):
 
     """
     # TODO: Your code below
-    ...
+    letter = a[0]
+    if a[1:] == "":
+        return romans[a[0]]
+    else:
+        if romans[a[0]] < romans[a[1]]:
+            return roman_to_int(a[1:]) - romans[a[0]]
+        else:
+            return roman_to_int(a[1:]) + romans[a[0]]
 
 
 def main():

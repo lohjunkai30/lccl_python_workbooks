@@ -28,7 +28,13 @@ def total(a):
 
     """
     # TODO: Your code below
-    ...
+    if a == "":
+        sum1 = 0
+        return sum1
+    else:
+        sum1 = float(a) + total(input())
+    return sum1
+    
 
 
 def main():
@@ -40,7 +46,8 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    num = input()
+    print(total(num))
 
 
 if __name__ == "__main__":

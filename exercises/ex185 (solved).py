@@ -28,7 +28,9 @@ def decompress(a):
 
     """
     # TODO: Your code below
-    ...
+    if not a:
+        return ""
+    return a[0]*a[1] + decompress(a[2:])
 
 
 def main():
@@ -40,7 +42,8 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    list_of_char = list(input())
+    print(decompress(list_of_char))
 
 
 if __name__ == "__main__":

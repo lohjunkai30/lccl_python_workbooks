@@ -32,7 +32,11 @@ def gcd(a, b):
 
     """
     # TODO: Your code below
-    ...
+    if b == 0:
+        return a
+    else:
+        c = a%b
+        return(gcd(b, c))
 
 
 def main():
@@ -44,7 +48,9 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    a = int(input())
+    b = int(input())
+    print(gcd(a,b))
 
 
 if __name__ == "__main__":

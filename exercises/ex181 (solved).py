@@ -12,9 +12,10 @@ the user. Then it should display a clear message indicating whether or not the e
 dollar amount can be formed using the number of coins indicated. Assume the exis-
 tence of quarters, dimes, nickels and pennies when completing this problem. Your
 solution must use recursion. It cannot contain any loops.
+quarter = 0.25, dime = 0.10, nickel = 0.05
 """
 
-
+memo = {}
 def possible_change(a, b):
     """
     # TODO: Add a brief description detailing its purpose and any inputs or outputs
@@ -31,7 +32,25 @@ def possible_change(a, b):
 
     """
     # TODO: Your code below
-    ...
+    if a<=0 or b == 0:
+        return False
+    elif a/b == 25:
+        return True
+    elif a/b == 10:
+        return True
+    elif a/b == 5:
+        return True
+    elif a/b == 1:
+        return True
+    elif (a,b) in memo:
+        return memo[(a,b)]
+    else:
+        path_1 = possible_change(a-25, b-1)
+        path_2 = possible_change(a-10, b-1)
+        path_3 = possible_change(a-5, b-1)
+        result = max(path_1,path_2,path_3)
+        memo[(a,b)] = result
+        return result
 
 
 def main():

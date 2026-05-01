@@ -43,7 +43,6 @@ ELEMENT_SYMBOLS = {
     "nh", "fl", "mc", "lv", "ts", "og"
 }
 
-
 # part1: writing a testcase
 def test_is_valid(word: str):
     """
@@ -80,7 +79,23 @@ def test_is_valid(word: str):
 
     """
     # TODO: Your code below
-    ...
+    symbol = ""
+    for char in word:
+        if char.isupper():
+            if symbol not in ELEMENT_SYMBOLS and symbol != "":
+                return False
+            else:
+                symbol = char.lower()
+        else:
+            symbol += char
+    if symbol in ELEMENT_SYMBOLS:
+        return True
+    else:
+        return False
+        
+
+
+
 
 
 # part2: spelling out the word.
@@ -105,8 +120,16 @@ def spell_with_elements(word: str, symbols: set) -> str:
 
     """
     # TODO: Your code below
-    ...
-
+    if word == "":
+        return ""
+    for i in range(1,3):
+        prefix = word[:i].lower()
+        rest = word[i:]
+        if prefix in symbols:
+            result = spell_with_elements(rest, symbols)
+            if rest == "" or result != '':
+                return prefix.capitalize() + result
+    return ""
 
 def main():
     r"""
@@ -117,7 +140,18 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    fname = "elements.txt"
+    elements = open(fname, "r")
+    lines = elements.readlines()
+    for line in lines:
+        info = line.split(",")
+        element = info[0].lower()
+        result = spell_with_elements(element)
+        if result != '':
+            print(f"{info[0]} can be spelled as {result}")
+    elements.close()
+
+    
 
 
 if __name__ == "__main__":

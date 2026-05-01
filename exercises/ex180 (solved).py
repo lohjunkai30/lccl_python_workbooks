@@ -33,7 +33,6 @@ Use your recursive function to write a program that reads two strings from the
 user and displays the edit distance between them.
 """
 
-
 def edit_distance(a, b):
     """
     # TODO: Add a brief description detailing its purpose and any inputs or outputs
@@ -53,7 +52,18 @@ def edit_distance(a, b):
 
     """
     # TODO: Your code below
-    ...
+    if len(a) == 0:
+        return len(b)
+    elif len(b) == 0:
+        return len(a)
+    else:
+        cost = 0
+        if a[-1] != b[-1]:
+            cost +=1
+        d1 = edit_distance(a[:-1], b) + 1 
+        d2 = edit_distance(a, b[:-1]) + 1
+        d3 = edit_distance(a[:-1], b[:-1]) + cost
+        return min(d1,d2,d3)
 
 
 def main():
@@ -65,7 +75,6 @@ def main():
 
     """
     # TODO: Your code below
-    ...
 
 
 if __name__ == "__main__":

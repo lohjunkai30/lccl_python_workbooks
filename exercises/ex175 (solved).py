@@ -38,7 +38,11 @@ def dec_to_binary(a):
 
     """
     # TODO: Your code below
-    ...
+    if a<2:
+        return str(a)
+    else:
+        remainder = str(a%2)
+        return dec_to_binary(a//2) + remainder
 
 
 def main():
@@ -50,7 +54,7 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    print(dec_to_binary(int(input())))
 
 
 if __name__ == "__main__":

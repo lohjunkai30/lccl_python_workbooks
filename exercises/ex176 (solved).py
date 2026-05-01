@@ -74,7 +74,13 @@ def nato_phonetic(a):
 
     """
     # TODO: Your code below
-    ...
+    if a == "":
+        return ""
+    else:
+        if a[0].isalpha():
+            return (f"{nato_dict[a[0].upper()]} " + nato_phonetic(a[1:])).strip()
+        else:
+            return nato_phonetic(a[1:])
 
 
 def main():

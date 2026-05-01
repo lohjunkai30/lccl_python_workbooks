@@ -37,7 +37,11 @@ def square_root(a, b=1.0):
 
     """
     # TODO: Your code below
-    ...
+    if abs((b**2) - a) <= 1e-12:
+        return b
+    else:
+        return square_root(a, (b+(a/b))/2)
+
 
 
 def main():
@@ -49,7 +53,7 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    print(square_root(int(input())))
 
 
 if __name__ == "__main__":

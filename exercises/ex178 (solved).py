@@ -31,7 +31,15 @@ def is_palindrome(a):
 
     """
     # TODO: Your code below
-    ...
+    if a == "":
+        return True
+    elif len(a) == 1:
+        return True
+    else:
+        if a[0] == a[-1]:
+            return is_palindrome(a[1:-1])
+        else:
+            return False
 
 
 def main():
@@ -43,7 +51,7 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    print(is_palindrome(str(input())))
 
 
 if __name__ == "__main__":

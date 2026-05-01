@@ -26,7 +26,20 @@ def compress(a):
 
     """
     # TODO: Your code below
-    ...
+    if a == "":
+        return []
+    char = a[0]
+    count = 0
+    for i in range(len(a)):
+        if a[i] == char:
+            count +=1
+            char = a[i]
+        else:
+            break
+    return [char, count] + compress(a[count:])
+    
+    
+
 
 
 def main():
@@ -38,8 +51,8 @@ def main():
 
     """
     # TODO: Your code below
-    ...
-
+    string1 = str(input())
+    print(compress(string1))
 
 if __name__ == "__main__":
     import doctest
