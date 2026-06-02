@@ -20,6 +20,22 @@ solution to Exercise 89 to help you complete this exercise.
 
 from ex089 import int_to_ord
 
+def int_to_ord(num):
+    dict1 = {
+        1: "first",
+        2: "second",
+        3: "third",
+        4: "fourth",
+        5: "fifth",
+        6: "sixth",
+        7: "seventh",
+        8: "eighth",
+        9: "ninth",
+        10: "tenth",
+        11: "eleventh",
+        12: "twelfth",
+    }
+    return dict1[num]
 
 def get_gift(day_of_week: int) -> str:
     """
@@ -53,7 +69,21 @@ def get_gift(day_of_week: int) -> str:
 
     """
     # TODO: Your code below
-    ...
+    dict1 = {
+        1: "A partridge in a pear tree",
+        2: "Two turtle doves",
+        3: "Three French hens",
+        4: "Four calling birds",
+        5: "Five golden rings",
+        6: "Six geese a-laying",
+        7: "Seven swans a-swimming",
+        8: "Eight maids a-milking",
+        9: "Nine ladies dancing",
+        10: "Ten lords a-leaping",
+        11: "Eleven pipers piping",
+        12: "Twelve drummers drumming",
+    }
+    return dict1[day_of_week]
 
 
 def show_verse(n: int) -> None:
@@ -97,7 +127,16 @@ def show_verse(n: int) -> None:
 
     """
     # TODO: Your code below
-    ...
+    day = int_to_ord(n)
+    list_of_sentences = []
+    list_of_sentences.append(f"On the {day} day of Christmas\nmy true love sent to me:")
+    if n == 1:
+        list_of_sentences.append(f"\n{get_gift(1)}.")
+    else:
+        for i in range(n, 1, -1):
+            list_of_sentences.append(f"\n{get_gift(i)},")
+        list_of_sentences.append("\nAnd a partridge in a pear tree.")
+    print("".join(list_of_sentences))
 
 
 def main():
@@ -109,7 +148,8 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    for i in range(1,13):
+        show_verse(i)
 
 
 if __name__ == "__main__":

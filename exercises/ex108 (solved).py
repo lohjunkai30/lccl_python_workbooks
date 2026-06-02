@@ -40,53 +40,74 @@ to 3 teaspoons.
 # Shortcut: press CTRL-H (COMMAND-H) for find and replace in vscode
 
 
-def RENAME_ME(a, b):
+def give_measurement(a, b):
     """
     # TODO: Add a brief description detailing its purpose and any inputs or outputs
     # e.g. 'Calculate and return the square of a number.'
 
-    >>> RENAME_ME(1, 'teaspoon')
+    >>> give_measurement(1, 'teaspoon')
     '1 teaspoon'
 
-    >>> RENAME_ME(1, 'tablespoon')
+    >>> give_measurement(1, 'tablespoon')
     '1 tablespoon'
 
-    >>> RENAME_ME(1, 'cup')
+    >>> give_measurement(1, 'cup')
     '1 cup'
 
-    >>> RENAME_ME(2, 'teaspoon')
+    >>> give_measurement(2, 'teaspoon')
     '2 teaspoons'
 
-    >>> RENAME_ME(2, 'tablespoon')
+    >>> give_measurement(2, 'tablespoon')
     '2 tablespoons'
 
-    >>> RENAME_ME(2, 'cup')
+    >>> give_measurement(2, 'cup')
     '2 cups'
 
-    >>> RENAME_ME(0, 'teaspoon')
+    >>> give_measurement(0, 'teaspoon')
     '0 teaspoon'
 
-    >>> RENAME_ME(0, 'tablespoon')
+    >>> give_measurement(0, 'tablespoon')
     '0 teaspoon'
 
-    >>> RENAME_ME(0, 'cup')
+    >>> give_measurement(0, 'cup')
     '0 teaspoon'
 
-    >>> RENAME_ME(100, 'teaspoon')
+    >>> give_measurement(100, 'teaspoon')
     '2 cups, 1 tablespoon, 1 teaspoon'
 
-    >>> RENAME_ME(100, 'tablespoon')
+    >>> give_measurement(100, 'tablespoon')
     '6 cups, 4 tablespoons'
 
-    >>> RENAME_ME(100, 'a very big cup')
+    >>> give_measurement(100, 'a very big cup')
     Traceback (most recent call last):
         ...
     ValueError: Invalid unit type. Must be 'cup', 'tablespoon', or 'teaspoon'.
 
     """
     # TODO: Your code below
-    ...
-
+    hashmap = {'cup': 48, 'tablespoon': 3, 'teaspoon':1}
+    if b not in hashmap:
+        raise ValueError(
+            "Invalid unit type. Must be 'cup', 'tablespoon', or 'teaspoon'."
+        )
+    total_teaspoons = a*hashmap[b]
+    if total_teaspoons == 0:
+        return "0 teaspoon"
+    result = []
+    for measurement in hashmap:
+        if total_teaspoons == 0:
+            break
+        else:
+            quantity = total_teaspoons//hashmap[measurement] 
+            if quantity == 1:
+                phrase = f"{quantity} {measurement}"
+            elif quantity == 0:
+                continue
+            else:
+                phrase = f"{quantity} {measurement}s"
+            result.append(phrase)
+            total_teaspoons = total_teaspoons%hashmap[measurement]
+    return ", ".join(result)
 
 def main():
     """
@@ -97,7 +118,9 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    a = int(input())
+    b = str(input())
+    print(give_measurement(a,b))
 
 
 if __name__ == "__main__":

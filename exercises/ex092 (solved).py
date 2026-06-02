@@ -38,7 +38,29 @@ def to_gregorian_date(ordinal: int, year: int) -> tuple[int, int, int]:
 
     """
     # TODO: Your code below
-    ...
+    days_in_month = {1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12:31}
+    def leapyear(year):
+        year = float(year)
+        if year % 400 == 0:
+            return True
+        else:
+            if year % 100 == 0:
+                return False
+            else:
+                if year % 4 == 0:
+                    return True
+                else:
+                    return False
+    if leapyear(year):
+        days_in_month[2] +=1
+    total_days_endmonth = 0
+    month = 1
+    while total_days_endmonth <  ordinal:
+        total_days_endmonth += days_in_month[month]
+        month +=1
+
+        
+    
 
 
 def main():

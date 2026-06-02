@@ -1,14 +1,18 @@
 """
-Exercise 99: Next Prime
+Exercise 96: Does a String Represent an Integer?
 
-In this exercise you will create a function named nextPrime that finds and returns
-the first prime number larger than some integer, n. The value of n will be passed to
-the function as its only parameter. Include a main program that reads an integer from
-the user and displays the first prime number larger than the entered value. Import
-and use your solution to Exercise 98 while completing this exercise.
+In this exercise you will write a function named isInteger that determines
+whether or not the characters in a string represent a valid integer. When deter-
+mining if a string represents an integer you should ignore any leading or trailing
+white space. Once this white space is ignored, a string represents an integer if its
+length is at least one and it only contains digits, or if its first character is either +
+or - and the first character is followed by one or more characters, all of which are
+digits.
+
+Write a main program that reads a string from the user and reports whether or
+not it represents an integer. Ensure that the main program will not run if the file
+containing your solution is imported into another program.
 """
-
-from ex098 import is_prime
 
 # Python function naming guide
 # 1) Descriptive and Specific: name should convey what the function does clearly.
@@ -31,35 +35,58 @@ from ex098 import is_prime
 # Shortcut: press CTRL-H (COMMAND-H) for find and replace in vscode
 
 
-def RENAME_ME(a):
+def is_integer(a):
     """
     # TODO: Add a brief description detailing its purpose and any inputs or outputs
     # e.g. 'Calculate and return the square of a number.'
 
-    >>> RENAME_ME(4)
-    5
-    >>> RENAME_ME(11)
-    13
-    >>> RENAME_ME(0)
-    2
-    >>> RENAME_ME(-10)
-    2
+    >>> is_integer('123')
+    True
+    >>> is_integer('-123')
+    True
+    >>> is_integer('+123')
+    True
+    >>> is_integer('  123  ')
+    True
+
+
+    >>> is_integer('12 3')
+    False
+    >>> is_integer('12.3')
+    False
+    >>> is_integer('abc')
+    False
+    >>> is_integer('  ')
+    False
+    >>> is_integer('')
+    False
 
     """
     # TODO: Your code below
-    ...
+    a = a.strip()
+    if a == "":
+        return False
+    for i in range(len(a)):
+        if a[i] in '+-' and i == 0:
+            continue
+        elif not a[i].isdigit():
+            return False
+    return True
+
+
 
 
 def main():
     """
     ***************************************************************************
-    Exercise 99: Next Prime
+    Exercise 96: Does a String Represent an Integer?
     ***************************************************************************
     Test or demonstrate your code here
 
     """
     # TODO: Your code below
-    ...
+    string_ = str(input())
+    print(is_integer(string_))
 
 
 if __name__ == "__main__":

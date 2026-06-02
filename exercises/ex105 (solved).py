@@ -58,7 +58,23 @@ def convert_to_dec(value: str, base: int) -> int:
 
     """
     # TODO: Your code below
-    ...
+    if base > 16 or base < 2:
+        raise ValueError(
+            f"Base {base} is outside the supported range (2-16)."
+        )
+    alphabet = {'A': 10, 'B': 11, 'C': 12, 'D': 13, 'E': 14, 'F': 15}
+    string = list(value)
+    result = 0
+    for i in range(len(string)):
+        if string[i].isalpha():
+            if string[i].upper() in alphabet:
+                to_add = alphabet[string[i].upper()]
+            else:
+                raise ValueError(f"Invalid character in number for base {base}: {string[i].upper()}")
+        else:
+            to_add = int(string[i])
+        result = (result * base) + to_add
+    return result
 
 
 def convert_from_dec(value: int, base: int) -> str:
@@ -86,7 +102,24 @@ def convert_from_dec(value: int, base: int) -> str:
     ValueError: Value must be non-negative.
     """
     # TODO: Your code below
-    ...
+    if base > 16 or base < 2:
+        raise ValueError(
+            f"Base {base} is outside the supported range (2-16)."
+        )
+    if value < 0:
+        raise ValueError(
+            "Value must be non-negative."
+        )
+    alphabet = {10: "A", 11: "B", 12: "C", 13: "D", 14: "E", 15: "F"}
+    result = []
+    while value != 0:
+        remainder = value % base
+        if remainder in alphabet:
+            remainder = alphabet[remainder]
+        result.append(str(remainder))
+        value //= base
+    result = result[::-1]
+    return "".join(result)
 
 
 def convert_bases(value_in: str, base_in: int, base_out: int) -> str:
@@ -110,7 +143,9 @@ def convert_bases(value_in: str, base_in: int, base_out: int) -> str:
     'F'
     """
     # TODO: Your code below
-    ...
+    intermediate_result = convert_to_dec(value_in, base_in)
+    final_result = convert_from_dec(intermediate_result, base_out)
+    return final_result
 
 
 def main():
@@ -122,7 +157,6 @@ def main():
 
     """
     # TODO: Your code below
-    ...
 
 
 if __name__ == "__main__":

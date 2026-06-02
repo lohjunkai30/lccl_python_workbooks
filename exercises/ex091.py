@@ -61,7 +61,29 @@ def to_ordinal_date(day: int, month: int, year: int) -> int:
 
     """
     # TODO: Your code below
-    ...
+    ordinal_dates = {0:0, 1: 31, 2: 59, 3: 90, 4: 120, 5: 151, 6: 181, 7: 212, 8: 243, 9: 273, 10: 304, 11: 334, 12:365}
+    if month not in ordinal_dates:
+        raise ValueError("Invalid date")
+    def leapyear(year):
+        year = float(year)
+        if year % 400 == 0:
+            return True
+        else:
+            if year % 100 == 0:
+                return False
+            else:
+                if year % 4 == 0:
+                    return True
+                else:
+                    return False
+    if leapyear(year):
+        for i in range(2,13):
+            ordinal_dates[i] +=1
+    days_in_month = ordinal_dates[month] - ordinal_dates[month-1]
+    if day>days_in_month or day==0:
+        raise ValueError("Invalid date")
+    return ordinal_dates[month-1]+day
+
 
 
 def main():
@@ -73,7 +95,10 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    day = int(input())
+    month = int(input())
+    year = int(input())
+    print(ordinal_date(day, month, year))
 
 
 if __name__ == "__main__":

@@ -32,7 +32,10 @@ def hex_to_int(hex_digit: str) -> int:
     ValueError: Invalid hexadecimal digit: G
     """
     # TODO: Your code below
-    ...
+    hex_map = {'0': 0, '1': 1, '2':2, '3':3, '4':4, '5':5, '6':6, '7':7, '8':8, '9':9, 'A':10, 'B':11, 'C':12, 'D':13, 'E':14, 'F':15}
+    if hex_digit.upper() not in hex_map:
+        raise ValueError(f"Invalid hexadecimal digit: {hex_digit}")
+    return hex_map[hex_digit.upper()]
 
 
 def int_to_hex(decimal: int) -> str:
@@ -52,7 +55,27 @@ def int_to_hex(decimal: int) -> str:
     ValueError: Invalid integer value: 16
     """
     # TODO: Your code below
-    ...
+    hex_map = {
+        0: '0',
+        1: '1',
+        2: '2',
+        3: '3',
+        4: '4',
+        5: '5',
+        6: '6',
+        7: '7',
+        8: '8',
+        9: '9',
+        10: 'A',
+        11: 'B',
+        12: 'C',
+        13: 'D',
+        14: 'E',
+        15: 'F',
+    }
+    if decimal not in hex_map:
+        raise ValueError(f"Invalid integer value: {decimal}")
+    return hex_map[decimal]
 
 
 def main():

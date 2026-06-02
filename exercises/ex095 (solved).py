@@ -47,7 +47,25 @@ def capitalize(string: str) -> str:
 
     """
     # TODO: Your code below
-    ...
+    list_of_char = list(string)
+    first_letter = True
+    end_of_sentence = False
+    for i in range(len(list_of_char)):
+        if list_of_char[i].isalnum() and first_letter:
+            list_of_char[i] = list_of_char[i].upper()
+            first_letter = False
+        if end_of_sentence and list_of_char[i].isalpha():
+            list_of_char[i] = list_of_char[i].upper()
+            end_of_sentence = False
+        if list_of_char[i] == 'i':
+            if list_of_char[i-1] == " ":
+                if i == len(list_of_char)-1:
+                    list_of_char[i] = list_of_char[i].upper()
+                elif list_of_char[i+1] in " .?,'":
+                    list_of_char[i] = list_of_char[i].upper()
+        if list_of_char[i] in ".?!":
+            end_of_sentence = True
+    return "".join(list_of_char)
 
 
 def main():

@@ -24,8 +24,7 @@ these differences, but those details are beyond the scope of a brief introductio
 Python
 """
 
-from ex106 import get_days_in_month
-
+from ex106_solved import number_of_months
 
 # Python function naming guide
 # 1) Descriptive and Specific: name should convey what the function does clearly.
@@ -48,19 +47,29 @@ from ex106 import get_days_in_month
 # Shortcut: press CTRL-H (COMMAND-H) for find and replace in vscode
 
 
-def RENAME_ME(a, b, c):
+def magic_date(a, b, c):
     """
     # TODO: Add a brief description detailing its purpose and any inputs or outputs
     # e.g. 'Calculate and return the square of a number.'
 
-    >>> RENAME_ME(10, 6, 1960)
+    >>> magic_date(10, 6, 1960)
     True
-    >>> RENAME_ME(11, 6, 1960)
+    >>> magic_date(11, 6, 1960)
     False
 
     """
     # TODO: Your code below
-    ...
+    if a > 12:
+        return False
+    max_days = number_of_months(a, c)
+    if b > max_days:
+        return False
+    magic_number = b * a
+    year_number = c % 100
+    if magic_number != year_number:
+        return False
+    else:
+        return True
 
 
 def main():
@@ -82,7 +91,26 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    for year in range(1900, 2000):
+        for month in range(1, 13):
+            max_days = number_of_months(month, year)
+
+            for day in range(1, max_days + 1):
+                if magic_date(month, day, year):
+                    print(f"{day}/{month}/{year} is a magic date")
+
+    """
+    print("Magic dates in the 20th century:")
+    for i in range(1902, 2000):
+        two_digit = i%100
+        for j in range(1, int(two_digit**0.5)+1):
+            if two_digit%j == 0:
+                if magic_date(two_digit // j, j, i):
+                        print(f"{two_digit//j}/{j}/{i} is a magic date")
+                if j != two_digit //j:
+                    if magic_date(j, two_digit//j, i):
+                        print(f"{j}/{two_digit//j}/{i} is a magic date")
+    """
 
 
 if __name__ == "__main__":

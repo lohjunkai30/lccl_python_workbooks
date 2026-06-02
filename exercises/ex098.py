@@ -30,29 +30,34 @@ into another program.
 # Shortcut: press CTRL-H (COMMAND-H) for find and replace in vscode
 
 
-def RENAME_ME(a):
+def is_prime(a):
     """
     # TODO: Add a brief description detailing its purpose and any inputs or outputs
     # e.g. 'Calculate and return the square of a number.'
 
-    >>> RENAME_ME(2)
+    >>> is_prime(2)
     True
-    >>> RENAME_ME(3)
+    >>> is_prime(3)
     True
-    >>> RENAME_ME(4)
+    >>> is_prime(4)
     False
-    >>> RENAME_ME(11)
+    >>> is_prime(11)
     True
-    >>> RENAME_ME(1)
+    >>> is_prime(1)
     False
-    >>> RENAME_ME(0)
+    >>> is_prime(0)
     False
-    >>> RENAME_ME(-5)
+    >>> is_prime(-5)
     False
 
     """
     # TODO: Your code below
-    ...
+    if a < 2: return False
+    for i in range(2, int(a**0.5) + 1):
+        if a % i == 0:
+            return False
+    return True
+
 
 
 def main():
@@ -64,7 +69,8 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    number = int(input())
+    print(is_prime(number))
 
 
 if __name__ == "__main__":

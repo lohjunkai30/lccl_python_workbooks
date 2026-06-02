@@ -30,57 +30,89 @@ solution to Exercise 58 helpful when solving this problem.
 # Shortcut: press CTRL-H (COMMAND-H) for find and replace in vscode
 
 
-def RENAME_ME(a, b):
+def is_leapyear(year):
+    if year % 400 == 0:
+        return True
+    else:
+        if year % 100 == 0:
+            return False
+        else:
+            if year % 4 == 0:
+                return True
+            else:
+                return False
+
+def number_of_months(a, b):
     """
     # TODO: Add a brief description detailing its purpose and any inputs or outputs
     # e.g. 'Calculate and return the square of a number.'
 
-    >>> RENAME_ME(2, 2020)
+    >>> number_of_months(2, 2020)
     29
-    >>> RENAME_ME(2, 2021)
+    >>> number_of_months(2, 2021)
     28
-    >>> RENAME_ME(1, 2021)
+    >>> number_of_months(1, 2021)
     31
-    >>> RENAME_ME(4, 2021)
+    >>> number_of_months(4, 2021)
     30
-    >>> RENAME_ME(7, 2028)
+    >>> number_of_months(7, 2028)
     31
-    >>> RENAME_ME(8, 2027)
+    >>> number_of_months(8, 2027)
     31
-    >>> RENAME_ME(12, 2029)
+    >>> number_of_months(12, 2029)
     31
-    >>> RENAME_ME(10, 2029)
+    >>> number_of_months(10, 2029)
     31
-    >>> RENAME_ME(11, 1784)
+    >>> number_of_months(11, 1784)
     30
-    >>> RENAME_ME(1, 1997)
+    >>> number_of_months(1, 1997)
     31
-    >>> RENAME_ME(3, 1863)
+    >>> number_of_months(3, 1863)
     31
-    >>> RENAME_ME(5, 2000)
+    >>> number_of_months(5, 2000)
     31
-    >>> RENAME_ME(6, 2022)
+    >>> number_of_months(6, 2022)
     30
-    >>> RENAME_ME(9, 2031)
+    >>> number_of_months(9, 2031)
     30
-    >>> RENAME_ME(2, 1500)
+    >>> number_of_months(2, 1500)
     28
-    >>> RENAME_ME(2, 300)
+    >>> number_of_months(2, 300)
     28
-    >>> RENAME_ME(2, 2022)
+    >>> number_of_months(2, 2022)
     28
-    >>> RENAME_ME(2, 1600)
+    >>> number_of_months(2, 1600)
     29
-    >>> RENAME_ME(2, 2028)
+    >>> number_of_months(2, 2028)
     29
 
-    >>> RENAME_ME(13, 2021)
+    >>> number_of_months(13, 2021)
     Traceback (most recent call last):
         ...
     ValueError: Month must be between 1 and 12.
     """
     # TODO: Your code below
-    ...
+    days_in_month = {
+        1: 31,
+        2: 28,
+        3: 31,
+        4: 30,
+        5: 31,
+        6: 30,
+        7: 31,
+        8: 31,
+        9: 30,
+        10: 31,
+        11: 30,
+        12: 31,
+    }
+    if a>12 or a<1:
+        raise ValueError(
+            "Month must be between 1 and 12."
+        )
+    if is_leapyear(b):
+        days_in_month[2] = 29
+    return days_in_month[a]
 
 
 def main():
@@ -92,7 +124,11 @@ def main():
 
     """
     # TODO: Your code below
-    ...
+    
+    
+    
+
+    
 
 
 if __name__ == "__main__":
